@@ -56,14 +56,14 @@ async function addHeaderToPDF(mergePdf, filePath, fileName, font) {
   //   console.log(existingPdfBytes);
   const pdfDoc = await PDFDocument.load(existingPdfBytes);
   //   const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-  const pages = pdfDoc.getPages();
+  // const pages = pdfDoc.getPages();
   //  for merge copy each pages
 
   // to get page count
   const pageCount = pdfDoc.getPageCount();
   pgCnt += pageCount;
   console.log(`${fileName} -> ${pageCount} pages`);
-  //   const pages = await mergePdf.copyPages(pdfDoc, pdfDoc.getPageIndices());
+  const pages = await mergePdf.copyPages(pdfDoc, pdfDoc.getPageIndices());
 
   pages.forEach((page) => {
     const { height } = page.getSize();
